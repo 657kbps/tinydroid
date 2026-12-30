@@ -11,7 +11,7 @@
 - [Game mode and graphics](#game-mode-and-graphics)
 - [Web pages in apps](#web-pages-in-apps)
 - [Files, disk and memory](#files-disk-and-memory)
-- [One device per computer](#one-device-per-computer)
+- [Multiple devices per computer](#multiple-devices-per-computer)
 - [What Tinydroid does not do, and why](#what-tinydroid-does-not-do-and-why)
 - [When something goes wrong](#when-something-goes-wrong)
 - [Measurements](#measurements)
@@ -187,18 +187,9 @@ Caches of apps stay in memory and are not written to the disk. Everything else i
 
 An app that needs more than its budget of memory gets it. It is only asked to give back caches, as on a phone that is short of memory.
 
-## One device per computer
+## Multiple devices per computer
 
-A computer runs one Tinydroid at a time, whichever user starts it, from whichever folder, and whatever the program is called.
-
-- On Windows a second start brings the open window to the front and hands it the APK or address that you wanted to open. If another version is open, it asks whether to close that one.
-- On Linux a second start prints that Tinydroid is already running on this computer, and ends with code 3.
-- In a browser a second tab waits until the first one is closed.
-- In a container Tinydroid starts only if it can tell that it is the only one on the computer. With Docker, `-v /dev/full:/dev/full` makes that possible: a file that all containers share says whether another one runs.
-
-This is part of the source code. There is no option, variable or file for it, because Tinydroid is meant for trying and developing apps, not for running many phones at once.
-
-To run the tests of an app on many devices at the same time, use the official emulator or a test lab.
+Multiple Tinydroid instances can run on the same computer at the same time (on Linux, Windows, and across browser tabs). When running more than one instance concurrently, give each one its own `--data FOLDER` and (if enabled) separate `--adb PORT` and `--serve PORT` values so they do not conflict.
 
 ## What Tinydroid does not do, and why
 

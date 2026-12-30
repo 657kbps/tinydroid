@@ -27,7 +27,7 @@ An app that somebody is using takes more than one that waits: 25 MB on average o
 
 It is experimental. Most of the open-source apps we tried work, some do not: see [what works](#what-works).
 
-**Tinydroid must not be used for botting, mass account creation, cheating or any other kind of abuse.** That is why it runs [one device per computer](#one-device-per-computer), and no setting changes that.
+**Tinydroid must not be used for botting, mass account creation, cheating or any other kind of abuse.**
 
 ## Get it
 
@@ -64,11 +64,10 @@ Emulators run a whole phone: a kernel, its drivers, some hundred processes. Tiny
 
 The details are in [an architecture document](docs/architecture.md).
 
-## One device per computer
+## Running multiple devices
 
-Tinydroid is made for trying and developing apps, so it cannot be used to run a farm of phones. This is part of the source code, not a setting:
+Multiple Tinydroid instances can run concurrently on the same computer (use separate `--data` folders and ports for `--adb`/`--serve`).
 
-- A computer runs one Tinydroid. Starting it again shows the window that is already open.
 - `adb` and scripts can tap, type and read the views only in apps that you are developing (debuggable ones).
 - It has no replacement for Google's services, no root, and says honestly that it is Tinydroid. Apps that insist on a certified phone will not run.
 

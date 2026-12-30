@@ -12,15 +12,6 @@ const bytes = (p, n) => new Uint8Array(mem.buffer, p, n);
 const str = (p, n) => dec.decode(bytes(p, n).slice());
 const put = s => { const b = enc.encode(s), p = ex.alloc(b.length || 1); bytes(p, b.length).set(b); return [p, b.length]; };
 
-// ---- one device in this browser ----
-// The claim is a lock that belongs to this worker and goes with it, however that ends. A second tab says so and waits: it goes on as soon as the first one is closed.
-const only = () => new Promise(go => {
-  const t = setTimeout(() => post({ taken: 1 }), 500);
-  navigator.locks.request('tinydroid', () => { clearTimeout(t); go(); return new Promise(() => { }); })
-    // somebody else has taken it away
-    .catch(() => { if (running) save(); post({ taken: 1 }); close(); });
-});
-
 // ---- the user's storage: pieces of one file on disk, or of memory if the browser gives no disk ----
 const EXT = 65536, ram = [], enough = 512;
 let disk = null, metas = [], seq = 0, ids = STORE, extents = 0, free = [], limbo = [], meta = null, root = null;
@@ -178,8 +169,6 @@ const on = {
   async init(m) {
     cfg = m; const c = m.canvas; W = c.width; H = c.height;
     ctx = c.getContext('2d', { alpha: false });
-    if (!navigator.locks) { post({ event: 'dead This page has to be opened over https, or from localhost on this computer.' }); return; }
-    await only();
     if (!m.forget) { await openDisk(); await loadApks(); }
     const code = WebAssembly.compileStreaming(fetch(m.wasm)).catch(async () => WebAssembly.compile(await (await fetch(m.wasm)).arrayBuffer()));
     await fetchPack(0, true);

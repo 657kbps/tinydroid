@@ -151,7 +151,6 @@ w.onmessage = ({ data: d }) => {
   else if (d.load) say('Loading ' + (d.what ? label(Object.keys(names).find(k => names[k] === d.what) || 'the app') : 'the system'), nf.format(d.load / 1e6) + ' of ' + nf.format(d.of / 1e6) + ' MB', d.load / d.of * 100);
   // (nobody writes in an app that begins)
   else if (d.starting !== undefined) { event('typing 0'); app = d.starting; home = !app; drawn = false; since = performance.now(); if (!$('wait').hidden || app) say(home ? 'Starting' : 'Opening ' + label(app), ''); }
-  else if (d.taken) say('Tinydroid is open in another tab', 'Close that tab, and this one starts.');
   else if (d.booted) say('It does not start', 'code ' + d.booted);
   else if (d.ready) { ready = true; window.ready = 1; }
   else if (d.turned) { [SW, SH] = d.turned; $('phone').classList.toggle('lie', SW > SH); }
