@@ -40,15 +40,17 @@ Everything lies in the folder of the program. `image` is Android, `storage` has 
 
 You need x86-64 and glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36). A program that you have built yourself also needs a glibc that is not older than on the computer where it was built.
 
-There is no window on Linux. The screen is a page that only this computer can open:
+On Linux you can either run a native GNOME-style window (requires GTK4 and libadwaita runtime libraries) or serve the screen to a local browser page:
 
+    ./tinydroid --linux-window                        # native GNOME-style window (GTK4 / libadwaita)
+    ./tinydroid --linux-window --net --adb            # with network and adb
     ./tinydroid --serve 8080                          # the screen is at http://localhost:8080
     ./tinydroid --serve 8080 --net                    # apps may use the network
     ./tinydroid --serve 8080 --net --adb              # and adb can connect
     ./tinydroid --serve 8080 --app app.apk            # install an APK for this run only
     ./tinydroid --serve 8080 --share ~/Documents      # apps see that folder as /sdcard/Computer
 
-Files that you drop on the page go to the Download folder of the device, APKs are installed. What you copy into `storage/data/app` is installed as well. `storage` is made next to the program, or at the top of the source tree if the program was started from `target`.
+Files that you drop on the window or page go to the Download folder of the device, APKs are installed. What you copy into `storage/data/app` is installed as well. `storage` is made next to the program, or at the top of the source tree if the program was started from `target`.
 
 Apps have no network unless you say `--net`.
 
@@ -101,6 +103,7 @@ The port is open to this computer only, and it does not ask for a key. The shell
 | Option | |
 |---|---|
 | `--serve PORT` | show the screen as a page at `http://localhost:PORT` |
+| `--linux-window` | show the screen in a native GNOME-style window on Linux (GTK4 / libadwaita) |
 | `--app FILE` | install an APK for this run; can be given more than once. An archive (`.xapk` and so on) is installed for good |
 | `--net`, `--offline` | allow the network (Linux, off unless given), block it (Windows, on unless given) |
 | `--no-stats` | send no [statistics](privacy.md) in this run; `--no-telemetry` is the same |

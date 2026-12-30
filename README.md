@@ -37,9 +37,8 @@ Tinydroid is free for personal use and for developers who work alone, also for a
 
 **Linux** (x86-64): unpack the `.tar.xz` from the same place or [build it](docs/building.md), then
 
-    ./tinydroid --serve 8080 --net
-
-and open http://localhost:8080.
+    ./tinydroid --linux-window --net   # native GNOME-style window (GTK4 / libadwaita)
+    ./tinydroid --serve 8080 --net     # or open http://localhost:8080 in a browser
 
 **Browser**: the same runtime as WebAssembly, slower, without a JIT. See [building.md](docs/building.md).
 
